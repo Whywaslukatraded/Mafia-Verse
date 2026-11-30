@@ -1401,7 +1401,7 @@ export default function Home() {
                       value={joinCode}
                       onChange={e => setJoinCode(e.target.value.toUpperCase())}
                       className="text-center uppercase text-2xl tracking-[0.5em] font-mono bg-muted/50 border-border h-14 focus:ring-primary/50 text-foreground"
-                      maxLength={4}
+                      maxLength={6}
                     />
                   </div>
                   <button
