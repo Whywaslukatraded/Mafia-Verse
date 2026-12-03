@@ -408,7 +408,7 @@
     "joinGameTab": "加入遊戲",
     "createRoomTab": "建立房間",
     "roomCode": "房間程式碼",
-    "roomCodePlaceholder": "例如 A4X9",
+    "roomCodePlaceholder": "例如 ABCDEF",
     "joining": "正在加入...",
     "enterAbyss": "進入深淵",
     "roomNameOptional": "房間名稱（可選）",

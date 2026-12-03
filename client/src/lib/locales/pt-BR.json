@@ -408,7 +408,7 @@
     "joinGameTab": "ENTRAR NA PARTIDA",
     "createRoomTab": "CRIAR SALA",
     "roomCode": "Código da Sala",
-    "roomCodePlaceholder": "EX: A4X9",
+    "roomCodePlaceholder": "EX: ABCDEF",
     "joining": "ENTRANDO...",
     "enterAbyss": "ENTRAR NO ABISMO",
     "roomNameOptional": "Nome da Sala (opcional)",

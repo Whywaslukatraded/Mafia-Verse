@@ -255,7 +255,7 @@
     "joinGameTab": "UNIRSE",
     "createRoomTab": "CREAR SALA",
     "roomCode": "Código de sala",
-    "roomCodePlaceholder": "EJ. A4X9",
+    "roomCodePlaceholder": "EJ. ABCDEF",
     "joining": "UNIÉNDOSE...",
     "enterAbyss": "ENTRA AL ABISMO",
     "roomNameOptional": "Nombre de la sala (opcional)",

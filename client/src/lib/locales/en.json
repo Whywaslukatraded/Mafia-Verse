@@ -255,7 +255,7 @@
     "joinGameTab": "JOIN GAME",
     "createRoomTab": "CREATE ROOM",
     "roomCode": "Room Code",
-    "roomCodePlaceholder": "E.G. A4X9",
+    "roomCodePlaceholder": "E.G. ABCDEF",
     "joining": "JOINING...",
     "enterAbyss": "ENTER THE ABYSS",
     "roomNameOptional": "Room Name (optional)",
