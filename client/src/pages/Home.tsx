@@ -259,7 +259,7 @@ function ReferralModal({ onClose }: { onClose: () => void }) {
               </p>
 
               <div className="space-y-2">
-                <Label className="text-[10px] uppercase tracking-wide max-w-full break-words text-muted-foreground font-bold">{t("home.referral.yourInviteLink")}</Label>
+                <Label className="text-[10px] leading-tight normal-case min-[480px]:uppercase tracking-tight min-[480px]:tracking-wide max-w-full break-words text-muted-foreground font-bold">{t("home.referral.yourInviteLink")}</Label>
                 <div className="flex items-center gap-2">
                   <div className="flex-1 bg-muted/50 border border-border rounded-lg px-3 py-2 text-sm font-mono text-foreground truncate">
                     {link}
@@ -296,7 +296,7 @@ function ReferralModal({ onClose }: { onClose: () => void }) {
               </div>
 
               <div className="border-t border-border pt-4 space-y-2">
-                <Label className="text-[10px] uppercase tracking-wide max-w-full break-words text-muted-foreground font-bold">{t("home.referral.gotACode")}</Label>
+                <Label className="text-[10px] leading-tight normal-case min-[480px]:uppercase tracking-tight min-[480px]:tracking-wide max-w-full break-words text-muted-foreground font-bold">{t("home.referral.gotACode")}</Label>
                 <div className="flex items-center gap-2">
                   <Input
                     value={redeemCode}
@@ -1143,16 +1143,16 @@ export default function Home() {
             <div className="absolute inset-0 bg-gradient-to-tr from-blue-500/10 via-transparent to-transparent opacity-50" />
             <Search className="w-10 h-10 text-primary relative z-10" strokeWidth={2.5} />
           </div>
-          <h1 className="text-5xl font-black text-transparent bg-clip-text bg-gradient-to-br from-foreground to-foreground/50 mb-2 drop-shadow-sm font-serif uppercase tracking-tighter">Mafia Verse</h1>
+          <h1 className="text-4xl min-[400px]:text-5xl font-black text-transparent bg-clip-text bg-gradient-to-br from-foreground to-foreground/50 mb-2 drop-shadow-sm font-serif uppercase tracking-tighter">Mafia Verse</h1>
           <p className="text-muted-foreground font-medium uppercase tracking-[0.3em] text-[10px] opacity-80">{t("home.tagline")}</p>
         </div>
 
         <div className="space-y-6 mb-8">
-          <Card className="glass-card border-none bg-card/80 backdrop-blur-xl ring-1 ring-border p-6">
+          <Card className="glass-card border-none bg-card/80 backdrop-blur-xl ring-1 ring-border p-4 min-[420px]:p-6">
             <div className="flex flex-col items-center gap-6">
-              <div className="flex items-start gap-8 w-full">
+              <div className="flex items-start gap-4 min-[420px]:gap-8 w-full">
                 <div className="relative group flex-shrink-0">
-                  <div className={cn("w-32 h-32 rounded-full border-2 border-primary/20 flex items-center justify-center text-6xl shadow-2xl shadow-primary/10 relative overflow-hidden", config.bg)}>
+                  <div className={cn("w-24 h-24 min-[420px]:w-32 min-[420px]:h-32 rounded-full border-2 border-primary/20 flex items-center justify-center text-5xl min-[420px]:text-6xl shadow-2xl shadow-primary/10 relative overflow-hidden", config.bg)}>
                     <span className="relative z-10">{avatar}</span>
                     {config.accessory !== "None" && <span className="absolute top-4 text-3xl z-30">{config.accessory}</span>}
                     {config.clothing !== "None" && <span className="absolute bottom-4 text-3xl z-20 opacity-90">{config.clothing}</span>}
@@ -1164,7 +1164,7 @@ export default function Home() {
 
                 <div className="flex-1 space-y-4">
                   <div className="space-y-1">
-                    <Label className="text-[10px] uppercase tracking-wide max-w-full break-words text-muted-foreground font-bold">{t("home.accessory")}</Label>
+                    <Label className="text-[10px] leading-tight normal-case min-[480px]:uppercase tracking-tight min-[480px]:tracking-wide max-w-full break-words text-muted-foreground font-bold">{t("home.accessory")}</Label>
                     <div className="flex flex-wrap gap-1">
                       {ACCESSORIES.map(a => (
                         <button key={a} onClick={() => setConfig({ ...config, accessory: a })}
@@ -1176,7 +1176,7 @@ export default function Home() {
                     </div>
                   </div>
                   <div className="space-y-1">
-                    <Label className="text-[10px] uppercase tracking-wide max-w-full break-words text-muted-foreground font-bold">{t("home.clothing")}</Label>
+                    <Label className="text-[10px] leading-tight normal-case min-[480px]:uppercase tracking-tight min-[480px]:tracking-wide max-w-full break-words text-muted-foreground font-bold">{t("home.clothing")}</Label>
                     <div className="flex flex-wrap gap-1">
                       {CLOTHING.map(c => (
                         <button key={c} onClick={() => setConfig({ ...config, clothing: c })}
@@ -1188,7 +1188,7 @@ export default function Home() {
                     </div>
                   </div>
                   <div className="space-y-1">
-                    <Label className="text-[10px] uppercase tracking-wide max-w-full break-words text-muted-foreground font-bold">{t("home.background")}</Label>
+                    <Label className="text-[10px] leading-tight normal-case min-[480px]:uppercase tracking-tight min-[480px]:tracking-wide max-w-full break-words text-muted-foreground font-bold">{t("home.background")}</Label>
                     <div className="flex flex-wrap gap-1">
                       {BGS.map((bg, i) => (
                         <button key={bg} onClick={() => setConfig({ ...config, bg })}
@@ -1221,7 +1221,7 @@ export default function Home() {
                   <div className="grid grid-cols-6 gap-2">
                     {AVATARS.map(a => (
                       <button key={a} onClick={() => setAvatar(a)}
-                        className={cn("w-10 h-10 rounded-lg flex items-center justify-center text-xl transition-transform border border-transparent",
+                        className={cn("w-full h-10 rounded-lg flex items-center justify-center text-xl transition-transform border border-transparent",
                           avatar === a ? "bg-primary border-primary shadow-lg shadow-primary/20 scale-110 text-primary-foreground" : "bg-muted/50 hover:bg-muted")}>
                         {a}
                       </button>
@@ -1237,25 +1237,25 @@ export default function Home() {
                       className="p-2 sm:p-3 min-w-0 bg-muted/50 rounded-xl border border-border flex flex-col items-center gap-1 hover:bg-muted cursor-pointer">
                       <Trophy className="w-4 h-4 text-yellow-500" />
                       <span className="text-2xl font-black font-mono">{stats.wins ?? 0}</span>
-                      <span className="text-[10px] uppercase tracking-wide max-w-full break-words text-muted-foreground font-bold">{t("home.wins")}</span>
+                      <span className="text-[10px] leading-tight normal-case min-[480px]:uppercase tracking-tight min-[480px]:tracking-wide max-w-full break-words text-muted-foreground font-bold">{t("home.wins")}</span>
                     </button>
                     <button onClick={() => setLocation("/store")}
                       className="p-2 sm:p-3 min-w-0 bg-muted/50 rounded-xl border border-border flex flex-col items-center gap-1 hover:bg-muted cursor-pointer">
                       <Coins className="w-4 h-4 text-purple-500" />
                       <span className="text-lg font-black font-mono">🛒</span>
-                      <span className="text-[10px] uppercase tracking-wide max-w-full break-words text-muted-foreground font-bold">{t("home.store")}</span>
+                      <span className="text-[10px] leading-tight normal-case min-[480px]:uppercase tracking-tight min-[480px]:tracking-wide max-w-full break-words text-muted-foreground font-bold">{t("home.store")}</span>
                     </button>
                     <button onClick={() => setLocation("/cosmetics")}
                       className="p-2 sm:p-3 min-w-0 bg-muted/50 rounded-xl border border-border flex flex-col items-center gap-1 hover:bg-muted cursor-pointer">
                       <Sparkles className="w-4 h-4 text-yellow-400" />
                       <span className="text-lg font-black font-mono">✨</span>
-                      <span className="text-[10px] uppercase tracking-wide max-w-full break-words text-muted-foreground font-bold">{t("home.shop")}</span>
+                      <span className="text-[10px] leading-tight normal-case min-[480px]:uppercase tracking-tight min-[480px]:tracking-wide max-w-full break-words text-muted-foreground font-bold">{t("home.shop")}</span>
                     </button>
                     <button onClick={() => setShowDailyRewards(true)}
                       className="p-2 sm:p-3 min-w-0 bg-muted/50 rounded-xl border border-border flex flex-col items-center gap-1 hover:bg-muted cursor-pointer relative">
                       <Gift className="w-4 h-4 text-amber-500" />
                       <span className="text-lg font-black font-mono">🎁</span>
-                      <span className="text-[10px] uppercase tracking-wide max-w-full break-words text-muted-foreground font-bold">{t("home.daily")}</span>
+                      <span className="text-[10px] leading-tight normal-case min-[480px]:uppercase tracking-tight min-[480px]:tracking-wide max-w-full break-words text-muted-foreground font-bold">{t("home.daily")}</span>
                       <span className="absolute -top-1 -right-1 w-3 h-3 bg-red-500 rounded-full animate-pulse" />
                     </button>
                   </div>
@@ -1265,25 +1265,25 @@ export default function Home() {
                       className="p-2 sm:p-3 min-w-0 bg-muted/50 rounded-xl border border-border flex flex-col items-center gap-1 hover:bg-muted cursor-pointer">
                       <Tv className="w-4 h-4 text-blue-500" />
                       <span className="text-lg font-black font-mono">📺</span>
-                      <span className="text-[10px] uppercase tracking-wide max-w-full break-words text-muted-foreground font-bold">{t("home.free")}</span>
+                      <span className="text-[10px] leading-tight normal-case min-[480px]:uppercase tracking-tight min-[480px]:tracking-wide max-w-full break-words text-muted-foreground font-bold">{t("home.free")}</span>
                     </button>
                     <button onClick={() => setShowRating(true)}
                       className="p-2 sm:p-3 min-w-0 bg-muted/50 rounded-xl border border-border flex flex-col items-center gap-1 hover:bg-muted cursor-pointer">
                       <Star className="w-4 h-4 text-yellow-500" />
                       <span className="text-lg font-black font-mono">⭐</span>
-                      <span className="text-[10px] uppercase tracking-wide max-w-full break-words text-muted-foreground font-bold">{t("home.rate")}</span>
+                      <span className="text-[10px] leading-tight normal-case min-[480px]:uppercase tracking-tight min-[480px]:tracking-wide max-w-full break-words text-muted-foreground font-bold">{t("home.rate")}</span>
                     </button>
                     <button onClick={() => setShowReferral(true)}
                       className="p-2 sm:p-3 min-w-0 bg-muted/50 rounded-xl border border-border flex flex-col items-center gap-1 hover:bg-muted cursor-pointer">
                       <Users className="w-4 h-4 text-emerald-500" />
                       <span className="text-lg font-black font-mono">👥</span>
-                      <span className="text-[10px] uppercase tracking-wide max-w-full break-words text-muted-foreground font-bold">{t("home.refer")}</span>
+                      <span className="text-[10px] leading-tight normal-case min-[480px]:uppercase tracking-tight min-[480px]:tracking-wide max-w-full break-words text-muted-foreground font-bold">{t("home.refer")}</span>
                     </button>
                     <button onClick={() => setLocation("/settings")}
                       className="p-2 sm:p-3 min-w-0 bg-muted/50 rounded-xl border border-border flex flex-col items-center gap-1 hover:bg-muted cursor-pointer">
                       <Settings className="w-4 h-4 text-gray-400" />
                       <span className="text-lg font-black font-mono">⚙️</span>
-                      <span className="text-[10px] uppercase tracking-wide max-w-full break-words text-muted-foreground font-bold">{t("home.settings")}</span>
+                      <span className="text-[10px] leading-tight normal-case min-[480px]:uppercase tracking-tight min-[480px]:tracking-wide max-w-full break-words text-muted-foreground font-bold">{t("home.settings")}</span>
                     </button>
                   </div>
                   {/* Row 3 */}
@@ -1291,24 +1291,24 @@ export default function Home() {
                     <button onClick={() => setLocation("/leaderboard")}
                       className="p-2 sm:p-3 min-w-0 bg-muted/50 rounded-xl border border-border flex flex-col items-center justify-center gap-1.5 hover:bg-muted cursor-pointer">
                       <Medal className="w-5 h-5 text-yellow-400 flex-shrink-0" />
-                      <span className="text-[10px] leading-tight uppercase tracking-wide text-muted-foreground font-bold text-center max-w-full break-words">{t("home.leaderboard")}</span>
+                      <span className="text-[10px] leading-tight normal-case min-[480px]:uppercase tracking-tight min-[480px]:tracking-wide text-muted-foreground font-bold text-center max-w-full break-words">{t("home.leaderboard")}</span>
                     </button>
                     <button onClick={() => setLocation("/friends")}
                       className="p-2 sm:p-3 min-w-0 bg-muted/50 rounded-xl border border-border flex flex-col items-center justify-center gap-1.5 hover:bg-muted cursor-pointer"
                       data-testid="button-friends-nav">
                       <UserPlus className="w-5 h-5 text-pink-400 flex-shrink-0" />
-                      <span className="text-[10px] leading-tight uppercase tracking-wide text-muted-foreground font-bold text-center max-w-full break-words">{t("friends.title", "Friends")}</span>
+                      <span className="text-[10px] leading-tight normal-case min-[480px]:uppercase tracking-tight min-[480px]:tracking-wide text-muted-foreground font-bold text-center max-w-full break-words">{t("friends.title", "Friends")}</span>
                     </button>
                     <button onClick={() => setShowHowToPlay(true)}
                       className="p-2 sm:p-3 min-w-0 bg-muted/50 rounded-xl border border-border flex flex-col items-center justify-center gap-1.5 hover:bg-muted cursor-pointer">
                       <BookOpen className="w-5 h-5 text-primary flex-shrink-0" />
-                      <span className="text-[10px] leading-tight uppercase tracking-wide text-muted-foreground font-bold text-center max-w-full break-words">{t("home.howToPlay")}</span>
+                      <span className="text-[10px] leading-tight normal-case min-[480px]:uppercase tracking-tight min-[480px]:tracking-wide text-muted-foreground font-bold text-center max-w-full break-words">{t("home.howToPlay")}</span>
                     </button>
                     <button onClick={() => isSignedIn ? setShowGameHistory(true) : setLocation("/login")}
                       className="p-2 sm:p-3 min-w-0 bg-muted/50 rounded-xl border border-border flex flex-col items-center justify-center gap-1.5 hover:bg-muted cursor-pointer"
                       data-testid="button-game-history-nav">
                       <History className="w-5 h-5 text-indigo-400 flex-shrink-0" />
-                      <span className="text-[10px] leading-tight uppercase tracking-wide text-muted-foreground font-bold text-center max-w-full break-words">{t("history.title", "Game History")}</span>
+                      <span className="text-[10px] leading-tight normal-case min-[480px]:uppercase tracking-tight min-[480px]:tracking-wide text-muted-foreground font-bold text-center max-w-full break-words">{t("history.title", "Game History")}</span>
                     </button>
                   </div>
                   {/* Row 4 */}
@@ -1317,25 +1317,25 @@ export default function Home() {
                       className="p-2 sm:p-3 min-w-0 bg-muted/50 rounded-xl border border-border flex flex-col items-center justify-center gap-1.5 hover:bg-muted cursor-pointer"
                       data-testid="button-crew-nav">
                       <Shield className="w-5 h-5 text-violet-400 flex-shrink-0" />
-                      <span className="text-[10px] leading-tight uppercase tracking-wide text-muted-foreground font-bold text-center max-w-full break-words">{t("crew.title", "Crew")}</span>
+                      <span className="text-[10px] leading-tight normal-case min-[480px]:uppercase tracking-tight min-[480px]:tracking-wide text-muted-foreground font-bold text-center max-w-full break-words">{t("crew.title", "Crew")}</span>
                     </button>
                     <button onClick={() => setLocation("/about")}
                       className="p-2 sm:p-3 min-w-0 bg-muted/50 rounded-xl border border-border flex flex-col items-center justify-center gap-1.5 hover:bg-muted cursor-pointer"
                       data-testid="button-about-nav">
                       <Landmark className="w-5 h-5 text-cyan-400 flex-shrink-0" />
-                      <span className="text-[10px] leading-tight uppercase tracking-wide text-muted-foreground font-bold text-center max-w-full break-words">{t("home.aboutLink")}</span>
+                      <span className="text-[10px] leading-tight normal-case min-[480px]:uppercase tracking-tight min-[480px]:tracking-wide text-muted-foreground font-bold text-center max-w-full break-words">{t("home.aboutLink")}</span>
                     </button>
                     <button onClick={() => setLocation("/faq")}
                       className="p-2 sm:p-3 min-w-0 bg-muted/50 rounded-xl border border-border flex flex-col items-center justify-center gap-1.5 hover:bg-muted cursor-pointer"
                       data-testid="button-faq-nav">
                       <MessageCircleQuestion className="w-5 h-5 text-orange-400 flex-shrink-0" />
-                      <span className="text-[10px] leading-tight uppercase tracking-wide text-muted-foreground font-bold text-center max-w-full break-words">{t("home.faqLink")}</span>
+                      <span className="text-[10px] leading-tight normal-case min-[480px]:uppercase tracking-tight min-[480px]:tracking-wide text-muted-foreground font-bold text-center max-w-full break-words">{t("home.faqLink")}</span>
                     </button>
                     <button onClick={() => setLocation("/blueprint")}
                       className="p-2 sm:p-3 min-w-0 bg-muted/50 rounded-xl border border-border flex flex-col items-center justify-center gap-1.5 hover:bg-muted cursor-pointer"
                       data-testid="tile-blueprint-nav">
                       <FileCode2 className="w-5 h-5 text-emerald-400 flex-shrink-0" />
-                      <span className="text-[10px] leading-tight uppercase tracking-wide text-muted-foreground font-bold text-center max-w-full break-words">{t("home.blueprintLink", "Blueprint")}</span>
+                      <span className="text-[10px] leading-tight normal-case min-[480px]:uppercase tracking-tight min-[480px]:tracking-wide text-muted-foreground font-bold text-center max-w-full break-words">{t("home.blueprintLink", "Blueprint")}</span>
                     </button>
                   </div>
                 </div>
@@ -1352,7 +1352,7 @@ export default function Home() {
 
                 {stats.achievements?.length > 0 && (
                   <div className="w-full space-y-2">
-                    <Label className="text-[10px] uppercase tracking-wide max-w-full break-words text-muted-foreground font-bold">{t("home.achievementsLabel")}</Label>
+                    <Label className="text-[10px] leading-tight normal-case min-[480px]:uppercase tracking-tight min-[480px]:tracking-wide max-w-full break-words text-muted-foreground font-bold">{t("home.achievementsLabel")}</Label>
                     <div className="flex flex-wrap gap-2">
                       {stats.achievements.map((id: string) => {
                         const ach = ACHIEVEMENTS.find(a => a.id === id);
@@ -1380,6 +1380,9 @@ export default function Home() {
               </div>
             </div>
           </Card>
+          <p className="sm:hidden text-center text-xs leading-relaxed text-muted-foreground px-4" data-testid="text-best-on-large-screen">
+            {t("home.bestOnLargeScreen")}
+          </p>
         </div>
 
         <RecentPlayers />

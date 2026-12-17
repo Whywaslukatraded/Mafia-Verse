@@ -256,6 +256,7 @@
     "createRoomTab": "CREATE ROOM",
     "roomCode": "Room Code",
     "roomCodePlaceholder": "E.G. ABCDEF",
+    "bestOnLargeScreen": "Best experienced on a tablet or computer. Fully playable on your phone.",
     "joining": "JOINING...",
     "enterAbyss": "ENTER THE ABYSS",
     "roomNameOptional": "Room Name (optional)",

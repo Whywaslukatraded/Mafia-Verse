@@ -409,6 +409,7 @@
     "createRoomTab": "创建房间",
     "roomCode": "房间代码",
     "roomCodePlaceholder": "例如 ABCDEF",
+    "bestOnLargeScreen": "建议使用平板或电脑以获得最佳体验，手机端同样可以完整游戏。",
     "joining": "正在加入...",
     "enterAbyss": "进入深渊",
     "roomNameOptional": "房间名称（可选）",

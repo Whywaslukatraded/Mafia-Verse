@@ -409,6 +409,7 @@
     "createRoomTab": "CRIAR SALA",
     "roomCode": "Código da Sala",
     "roomCodePlaceholder": "EX: ABCDEF",
+    "bestOnLargeScreen": "Melhor experiência em tablet ou computador. Totalmente jogável no celular.",
     "joining": "ENTRANDO...",
     "enterAbyss": "ENTRAR NO ABISMO",
     "roomNameOptional": "Nome da Sala (opcional)",
