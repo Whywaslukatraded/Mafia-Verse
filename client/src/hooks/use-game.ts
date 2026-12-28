@@ -70,11 +70,25 @@ export function useGameSocket(code: string | null, sessionId: string | null) {
       return await res.json();
     },
     enabled: !!code,
+    // Bug fix: react-query refetches on window focus / reconnect by default,
+    // and each refetch used to overwrite the live WebSocket state with
+    // whatever the REST call returned — which could be OLDER than a
+    // state_update that arrived while the request was in flight (or cached
+    // from a previous game). That showed last round's role/phase and made
+    // the room look frozen until the next update. The WebSocket sends a
+    // full fresh state on every join/reconnect, so REST is only needed once.
+    refetchOnWindowFocus: false,
+    refetchOnReconnect: false,
   });
 
-  // Sync REST data with local state initially
+  // True once any live WebSocket state has arrived for this room; from then
+  // on the REST snapshot must never overwrite it.
+  const gotLiveStateRef = useRef(false);
+  useEffect(() => { gotLiveStateRef.current = false; }, [code]);
+
+  // Sync REST data with local state initially (only until live state arrives)
   useEffect(() => {
-    if (initialData) {
+    if (initialData && !gotLiveStateRef.current) {
       setGameState(initialData);
     }
   }, [initialData]);
@@ -115,6 +129,7 @@ export function useGameSocket(code: string | null, sessionId: string | null) {
             break;
           }
           case "state_update":
+            gotLiveStateRef.current = true;
             setGameState(msg.payload);
             break;
           case "reaction": {

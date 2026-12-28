@@ -70,7 +70,7 @@ export default function Blueprint() {
   const [showEcosystem, setShowEcosystem] = useState(false);
 
   return (
-    <div className="min-h-screen flex items-center justify-center p-4 relative overflow-hidden">
+    <div className="min-h-dvh flex items-center justify-center px-3 py-6 sm:p-4 relative overflow-x-hidden">
       <div className="absolute inset-0 overflow-hidden pointer-events-none bg-background">
         <div className="absolute top-[-10%] left-[-10%] w-[50%] h-[50%] bg-emerald-900/20 rounded-full blur-[120px]" />
         <div className="absolute bottom-[-10%] right-[-10%] w-[50%] h-[50%] bg-blue-900/20 rounded-full blur-[120px]" />
@@ -87,7 +87,7 @@ export default function Blueprint() {
             <div className="absolute inset-0 bg-gradient-to-tr from-emerald-500/10 via-transparent to-transparent opacity-50" />
             <FileCode2 className="w-10 h-10 text-emerald-400 relative z-10" strokeWidth={2.5} />
           </div>
-          <h1 className="text-5xl font-black text-transparent bg-clip-text bg-gradient-to-br from-foreground to-foreground/50 mb-2 drop-shadow-sm font-serif uppercase tracking-tighter">
+          <h1 className="text-4xl min-[400px]:text-5xl font-black text-transparent bg-clip-text bg-gradient-to-br from-foreground to-foreground/50 mb-2 drop-shadow-sm font-serif uppercase tracking-tighter">
             {t("blueprint.title", "Blueprint")}
           </h1>
           <p className="text-muted-foreground font-medium uppercase tracking-[0.3em] text-[10px] opacity-80">
@@ -106,26 +106,26 @@ export default function Blueprint() {
 
             <div className="grid grid-cols-2 gap-2 pt-2">
               <div className="flex flex-col items-center justify-center gap-1 p-3 bg-muted/50 rounded-xl border border-border">
-                <span className="text-2xl font-black font-mono">{CORE_STATS.totalLines}</span>
-                <span className="text-[10px] uppercase tracking-widest text-muted-foreground font-bold text-center">
+                <span className="text-xl min-[400px]:text-2xl font-black font-mono">{CORE_STATS.totalLines}</span>
+                <span className="text-[10px] uppercase tracking-wide min-[400px]:tracking-widest text-muted-foreground font-bold text-center break-words max-w-full">
                   {t("blueprint.totalLines", "Total Core Lines")}
                 </span>
               </div>
               <div className="flex flex-col items-center justify-center gap-1 p-3 bg-muted/50 rounded-xl border border-border">
-                <span className="text-2xl font-black font-mono">{CORE_STATS.sourceLines}</span>
-                <span className="text-[10px] uppercase tracking-widest text-muted-foreground font-bold text-center">
+                <span className="text-xl min-[400px]:text-2xl font-black font-mono">{CORE_STATS.sourceLines}</span>
+                <span className="text-[10px] uppercase tracking-wide min-[400px]:tracking-widest text-muted-foreground font-bold text-center break-words max-w-full">
                   {t("blueprint.sourceLines", "Raw Code Logic")}
                 </span>
               </div>
               <div className="flex flex-col items-center justify-center gap-1 p-3 bg-muted/50 rounded-xl border border-border">
-                <span className="text-2xl font-black font-mono">{CORE_STATS.fileCount}</span>
-                <span className="text-[10px] uppercase tracking-widest text-muted-foreground font-bold text-center">
+                <span className="text-xl min-[400px]:text-2xl font-black font-mono">{CORE_STATS.fileCount}</span>
+                <span className="text-[10px] uppercase tracking-wide min-[400px]:tracking-widest text-muted-foreground font-bold text-center break-words max-w-full">
                   {t("blueprint.fileCount", "Active Script Files")}
                 </span>
               </div>
               <div className="flex flex-col items-center justify-center gap-1 p-3 bg-muted/50 rounded-xl border border-border">
-                <span className="text-2xl font-black font-mono">{CORE_STATS.languageCount}</span>
-                <span className="text-[10px] uppercase tracking-widest text-muted-foreground font-bold text-center">
+                <span className="text-xl min-[400px]:text-2xl font-black font-mono">{CORE_STATS.languageCount}</span>
+                <span className="text-[10px] uppercase tracking-wide min-[400px]:tracking-widest text-muted-foreground font-bold text-center break-words max-w-full">
                   {t("blueprint.languageCount", "Languages & Formats")}
                 </span>
               </div>
@@ -164,10 +164,10 @@ export default function Blueprint() {
                           initial={{ opacity: 0, x: -8 }}
                           animate={{ opacity: 1, x: 0 }}
                           transition={{ duration: 0.25, delay: i * 0.05 }}
-                          className="flex items-center justify-between gap-3 p-2.5 bg-muted/50 rounded-lg border border-border"
+                          className="flex flex-col min-[400px]:flex-row min-[400px]:items-center justify-between gap-1 min-[400px]:gap-3 p-2.5 bg-muted/50 rounded-lg border border-border"
                         >
-                          <span className="text-xs font-bold text-foreground/90 truncate">{row.label}</span>
-                          <span className="text-xs font-mono text-muted-foreground flex-shrink-0">
+                          <span className="text-xs font-bold text-foreground/90 min-w-0 break-words">{row.label}</span>
+                          <span className="text-xs font-mono text-muted-foreground min-[400px]:flex-shrink-0">
                             <AnimatedNumber value={row.files} play={showBreakdown} /> {t("blueprint.filesShort", "files")} ·{" "}
                             <AnimatedNumber value={row.lines} play={showBreakdown} /> {t("blueprint.linesShort", "lines")}
                           </span>

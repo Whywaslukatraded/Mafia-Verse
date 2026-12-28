@@ -2,7 +2,7 @@ import { useState, useEffect, useCallback } from "react";
 import { useLocation } from "wouter";
 import { useAuth } from "@/hooks/use-auth";
 import { motion, AnimatePresence } from "framer-motion";
-import { Search, Shield, Heart, User, Timer, Plus, Minus, Skull, Smile, Trophy, Settings, Sparkles, Gift, Tv, Users, Coins, Star, Copy, CircleCheck as CheckCircle2, X, UserPlus, Loader2, ShieldCheck, Crosshair, Landmark, Drama, Medal, BookOpen, Flame, History, Check, Share2, MessageCircleQuestion, FileCode2 } from "lucide-react";
+import { Search, Shield, Heart, User, Timer, Plus, Minus, Skull, Smile, Trophy, Settings, Sparkles, Gift, Tv, Users, Coins, Star, Copy, CircleCheck as CheckCircle2, X, UserPlus, Loader2, ShieldCheck, Crosshair, Landmark, Drama, Medal, BookOpen, Flame, History, Check, Share2, MessageCircleQuestion, FileCode2, LogIn } from "lucide-react";
 import { ROLE_PRESETS, type RolePreset } from "@/lib/rolePresets";
 import { useTranslation } from "react-i18next";
 import { useCreateRoom, useJoinRoom } from "@/hooks/use-game";
@@ -1136,7 +1136,7 @@ export default function Home() {
             {isSignedIn ? (
               <Button onClick={async () => { await signOut(); setLocation("/"); }} size="sm" className="bg-red-600 hover:bg-red-700" data-testid="button-logout">{t("home.logout")}</Button>
             ) : (
-              <Button onClick={() => setLocation("/login")} size="sm" className="bg-blue-600 hover:bg-blue-700" data-testid="button-login">{t("home.loginSignup")}</Button>
+              <Button onClick={() => setLocation("/login")} className="w-full sm:w-auto h-12 sm:h-9 px-6 sm:px-3 text-base sm:text-sm font-bold gap-2 bg-blue-600 hover:bg-blue-700 shadow-lg shadow-blue-600/30" data-testid="button-login"><LogIn className="w-5 h-5 sm:w-4 sm:h-4" />{t("home.loginSignup")}</Button>
             )}
           </div>
           <div className="inline-flex items-center justify-center p-4 bg-card border-2 border-border rounded-full shadow-xl mb-6 ring-4 ring-primary/10 relative group overflow-hidden">

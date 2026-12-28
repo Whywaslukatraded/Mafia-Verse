@@ -88,6 +88,18 @@ export function ChatWindow({ messages, onSendMessage, currentPlayerId, isSpectat
                 : gameMessages
     ), [mafiaChatAvailable, activeTab, mafiaMessages, canViewGraveyard, graveyardMessages, gameMessages]);
 
+    // Bug fix: activeTab is component state, so it survived into the next
+    // game (Play Again) or past a phase change. A player who had the
+    // graveyard tab open (after dying, or when the last game ended) came back
+    // ALIVE in the new game still "on" the graveyard tab — which they can't
+    // post to — so they saw the living chat but got "Read-only — switch to
+    // Graveyard Chat" with no tab to switch back. Whenever the selected tab
+    // isn't one this player may use right now, fall back to the main chat.
+    useEffect(() => {
+        if (activeTab === "graveyard" && !canViewGraveyard) setActiveTab("game");
+        else if (activeTab === "mafia" && !mafiaChatAvailable) setActiveTab("game");
+    }, [activeTab, canViewGraveyard, mafiaChatAvailable]);
+
     // Track previous message count for notifications
     const prevMessagesRef = useRef<Message[]>([]);
 
@@ -157,8 +169,13 @@ export function ChatWindow({ messages, onSendMessage, currentPlayerId, isSpectat
         }
     };
 
-    const handleQuickMessage = (msg: string) => {
-        if (containsProfanity(msg)) {
+    // Quick-chat presets are our own pre-written text, so they are never run
+    // through the profanity filter as a whole — the filter matches inside
+    // words and was blocking harmless presets (e.g. "{name} seems
+    // suspicious" tripped it because "suspicious" contains a flagged
+    // fragment). Only the player's name that gets substituted in is checked.
+    const handleQuickMessage = (msg: string, insertedName?: string) => {
+        if (insertedName && containsProfanity(insertedName)) {
             toast({
                 title: t("chat.messageBlocked"),
                 description: t("chat.inappropriateLanguage"),
@@ -397,7 +414,7 @@ export function ChatWindow({ messages, onSendMessage, currentPlayerId, isSpectat
                       className={cn("justify-start h-8 text-xs font-medium transition-colors truncate",
                         mafiaChatAvailable && activeTab === "mafia" ? "hover:bg-red-500/20 hover:text-red-400" : "hover:bg-primary/20 hover:text-primary")}
                       onClick={() => {
-                        handleQuickMessage(pendingPresetMsg.replace("{name}", p.name));
+                        handleQuickMessage(pendingPresetMsg.replace("{name}", p.name), p.name);
                         setPendingPresetMsg(null);
                         setPresetPopoverOpen(false);
                       }}

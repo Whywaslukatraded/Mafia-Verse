@@ -1669,7 +1669,7 @@ export default function Room() {
       {soundEnabled && <GameAudio phase={room.phase || ""} status={room.status} roleRevealing={showRoleReveal} outcome={audioOutcome} timeRemaining={timeRemaining} />}
 
       {/* Header */}
-      <header className="sticky top-0 z-50 bg-background/80 backdrop-blur border-b border-border/50">
+      <header className="relative sm:sticky sm:top-0 z-50 bg-background/80 backdrop-blur border-b border-border/50">
         <div className="max-w-5xl mx-auto px-4 min-h-16 py-2 flex flex-wrap items-center justify-between gap-y-2">
           <div className="flex items-center gap-3 min-w-0">
             <div className="min-w-0">
